@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أنقذ كفاءة الغشاء | AquaShield</title>
+<style>
+:root{--sea:#087e91;--deep:#064b60;--foam:#e9fbf8;--sand:#e7cf9f;--ink:#173b45;--muted:#54717a;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;color:var(--ink);background:linear-gradient(160deg,#d9f3ee 0%,#f5f0df 52%,#d7c093 100%);min-height:100vh}
+header{padding:30px 18px 24px;text-align:center;color:white;background:linear-gradient(120deg,#064b60dd,#07879add),radial-gradient(circle at 20% 20%,#fff7,transparent 30%);position:relative;overflow:hidden}
+header:after{content:"";position:absolute;left:-5%;right:-5%;height:55px;bottom:-30px;background:#e8d1a4;border-radius:50% 50% 0 0}
+.kicker{font-size:13px;letter-spacing:2px;opacity:.9}
+h1{font-size:clamp(27px,5vw,43px);margin:10px 0 7px}
+header p{margin:0 auto;max-width:650px;line-height:1.8;color:#e7ffff}
+main{width:min(980px,94%);margin:25px auto 50px}
+.progress{display:flex;gap:7px;margin:0 auto 18px;max-width:620px}
+.progress span{height:7px;flex:1;background:#ffffffa8;border-radius:20px}
+.progress span.active{background:#087e91}
+.panel{background:#ffffffed;border:1px solid #ffffff;border-radius:22px;padding:clamp(17px,3vw,28px);box-shadow:0 12px 35px #245b6520;margin-bottom:17px}
+.step-label{color:var(--sea);font-weight:bold;font-size:13px}
+h2{font-size:23px;margin:8px 0 9px}
+.lead{color:var(--muted);line-height:1.8;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.choice{border:2px solid #d7e8e7;border-radius:17px;background:#f8fdfb;padding:15px;text-align:right;cursor:pointer;transition:.2s;color:var(--ink);font:inherit}
+.choice:hover{transform:translateY(-2px);border-color:#58aeb3}
+.choice.selected{border-color:var(--sea);background:#e6f8f5;box-shadow:0 0 0 3px #07879a18}
+.emoji{font-size:29px;display:block;margin-bottom:7px}
+.choice strong{display:block;margin-bottom:5px}
+.choice small{color:var(--muted);line-height:1.6;display:block}
+.actions{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:20px}
+button{font:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.primary,.secondary{border:0;border-radius:13px;padding:12px 20px;cursor:pointer;font-weight:bold}
+.primary{background:var(--sea);color:white}
+.primary:disabled{opacity:.4;cursor:not-allowed}
+.secondary{background:#e7f1ef;color:var(--deep)}
+.diagram{display:grid;grid-template-columns:1fr;gap:10px;max-width:560px;margin:18px auto}
+.layer{border-radius:12px;padding:13px;text-align:center;font-weight:bold;border:1px solid #ffffff}
+.layer small{display:block;font-weight:normal;margin-top:4px}
+.pa{background:linear-gradient(90deg,#b7e7d9,#e8faf3)}
+.psf{background:linear-gradient(90deg,#78c5c4,#b9e8df)}
+.pet{background:linear-gradient(90deg,#d6c19b,#f1e5ca)}
+.flow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;color:var(--sea);font-weight:bold}
+.pill{background:#e7f6f3;border-radius:30px;padding:7px 12px;font-size:13px}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.compare article{border:1px solid #dbe9e6;border-radius:17px;padding:16px;background:#fbfefd}
+.compare h3{margin:0 0 8px}
+.bar{height:12px;background:#e7eeee;border-radius:20px;overflow:hidden;margin:10px 0}
+.bar i{height:100%;display:block;border-radius:20px;background:linear-gradient(90deg,#e2a75f,#d36c53)}
+.bar.good i{background:linear-gradient(90deg,#56b9a5,#087e91)}
+.note{font-size:13px;color:#607b80;line-height:1.7;background:#f5f8f2;padding:12px;border-radius:12px;margin-top:14px}
+.result{background:linear-gradient(130deg,#e2f7f1,#fff7e8);border-radius:17px;padding:17px;line-height:1.9}
+footer{text-align:center;color:#557078;font-size:12px;padding:0 12px 30px}
+.hidden{display:none!important}
+@media(max-width:520px){.actions button{flex:1}.panel{border-radius:18px}}
+
+.mode-switch{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 auto 18px}
+.mode-switch button{border:1px solid #c8e2df;background:#ffffffc9;color:var(--deep);border-radius:14px;padding:12px 18px;font-weight:bold;cursor:pointer}
+.mode-switch button.active{background:var(--sea);color:white;border-color:var(--sea)}
+.journey-shell{background:#ffffffed;border:1px solid white;border-radius:22px;padding:clamp(17px,3vw,28px);box-shadow:0 12px 35px #245b6520;margin-bottom:17px}
+.journey-progress{display:flex;gap:7px;margin:0 auto 18px;max-width:620px}.journey-progress span{height:7px;flex:1;background:#dceae6;border-radius:20px}.journey-progress span.active{background:var(--sea)}
+.journey-visual{height:230px;border-radius:18px;position:relative;overflow:hidden;display:grid;place-items:center;margin:16px 0;background:linear-gradient(160deg,#b9e8e4,#eaf5ec 58%,#e7d4ad)}
+.journey-visual.sea{background:linear-gradient(#a9e4e5 0 45%,#168da2 46% 72%,#087086 73%)}
+.journey-waves{position:absolute;bottom:0;left:-10%;width:120%;height:85px;background:repeating-radial-gradient(ellipse at 50% 100%,#ffffff40 0 4px,transparent 5px 22px);animation:jwave 8s linear infinite}
+@keyframes jwave{to{transform:translateX(35px)}}
+.journey-pipe{position:absolute;width:75%;height:28px;border:8px solid #8ba7a5;border-radius:20px;background:#d5e4dc;top:48%;left:12%}
+.journey-drop{position:absolute;width:18px;height:25px;background:#e8ffff;border-radius:60% 60% 60% 5%;transform:rotate(45deg);box-shadow:0 0 18px #fff;animation:jdrop 2.3s ease-in-out infinite}
+@keyframes jdrop{0%{left:15%;top:42%;opacity:0}25%{opacity:1}75%{left:80%;top:42%;opacity:1}100%{left:86%;top:42%;opacity:0}}
+.journey-tanks{display:flex;gap:22px;align-items:end}.journey-tank{width:82px;height:100px;border:5px solid #5f9a9a;border-radius:12px 12px 20px 20px;background:linear-gradient(to top,#4bbfc7 58%,#d7f7f1 59%)}
+.journey-filters{display:flex;gap:8px;align-items:center}.journey-filters i{display:block;width:38px;height:82px;border-radius:8px;background:repeating-linear-gradient(0deg,#d5c49f 0 8px,#f6f0df 9px 15px);border:3px solid #9eac9c}
+.journey-pump{width:110px;height:90px;border-radius:22px;background:linear-gradient(145deg,#e9f4ef,#8dbfbd);border:7px solid #588f91;display:grid;place-items:center;color:#0a6875;font-size:34px}
+.journey-membrane-wrap{perspective:850px;width:100%;height:190px;display:grid;place-items:center}.journey-membrane{position:relative;width:220px;height:125px;transform-style:preserve-3d;transform:rotateX(55deg) rotateZ(-22deg);cursor:pointer}.journey-membrane .jm-layer{position:absolute;inset:0;border-radius:8px;border:2px solid #ffffffaa;box-shadow:0 7px 13px #174b5540}.journey-membrane .jm-top{background:linear-gradient(135deg,#4ac9c1,#087f91);transform:translateZ(27px)}.journey-membrane .jm-mid{background:linear-gradient(135deg,#c5d8d0,#7ca9a1);transform:translateZ(0)}.journey-membrane .jm-bottom{background:repeating-linear-gradient(45deg,#e8d4ac 0 5px,#c9ae7b 6px 9px);transform:translateZ(-27px)}
+.journey-layer-choices{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.journey-layer-choices button{border:1px solid #c8e2df;background:#f0f8f5;color:var(--deep);padding:10px 13px;border-radius:12px;cursor:pointer}.journey-layer-choices button.active{background:#d9f2ec;border-color:var(--sea)}
+.journey-info{background:#f5f8f2;border-radius:12px;padding:12px;line-height:1.8;color:#54717a;font-size:13px}.journey-copy{line-height:1.9;color:var(--muted)}
+@media(max-width:520px){.journey-visual{height:190px}.journey-shell{border-radius:18px}}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="kicker">AQUASHIELD · INTERACTIVE EXPERIENCE</div>
+ <h1>أنقذ كفاءة الغشاء</h1>
+ <p>رحلة تفاعلية لفهم تلوث أغشية التناضح العكسي، وكيف يقترح AquaShield توزيع خصائص مقاومة التلوث بين طبقات الغشاء.</p>
+</header>
+<main>
+ <div class="mode-switch" aria-label="أقسام التجربة">
+  <button id="challengeTab" class="active" type="button">أنقذ كفاءة الغشاء</button>
+  <button id="journeyTab" type="button">رحلة قطرة ماء</button>
+ </div>
+ <div id="challengeMode">
+ <div class="progress" aria-label="مراحل التجربة"><span class="active"></span><span></span><span></span><span></span></div>
+ <section class="panel" id="step1">
+  <div class="step-label">المرحلة ١ من ٤</div>
+  <h2>اختَر نوع الملوّث</h2>
+  <p class="lead">تخيّل أنك تشرف على محطة تحلية. أي نوع من التلوث تريد استكشافه أولًا؟</p>
+  <div class="grid">
+   <button class="choice" data-type="organic"><span class="emoji">🍃</span><strong>ملوثات عضوية</strong><small>مواد عضوية قد تلتصق بسطح الغشاء وتتراكم عليه.</small></button>
+   <button class="choice" data-type="bio"><span class="emoji">🦠</span><strong>ملوثات حيوية</strong><small>كائنات دقيقة قد تكوّن طبقة حيوية على السطح.</small></button>
+   <button class="choice" data-type="mineral"><span class="emoji">💎</span><strong>ترسبات معدنية</strong><small>أملاح ومعادن قد تترسب عند سطح الغشاء.</small></button>
+  </div>
+  <div class="actions"><span id="choiceHint" class="note" style="display:none;margin:0">اختاري نوع الملوّث أولًا عشان نكمل التجربة 💧</span><button class="primary" id="to2" type="button">التالي ←</button></div>
+ </section>
+
+ <section class="panel hidden" id="step2">
+  <div class="step-label">المرحلة ٢ من ٤</div>
+  <h2 id="problemTitle">ماذا يحدث للغشاء؟</h2>
+  <p class="lead" id="problemText"></p>
+  <div class="diagram">
+   <div class="flow"><span class="pill">مياه البحر</span><span>↓</span><span class="pill">سطح الغشاء</span></div>
+   <div class="layer pa">طبقة البولي أميد (PA)<small>الطبقة الانتقائية التي تفصل الأملاح عن الماء</small></div>
+   <div class="layer psf">طبقة البولي سلفون (PSf)<small>طبقة دعم مسامية</small></div>
+   <div class="layer pet">نسيج البوليستر (Polyester)<small>يوفر القوة والثبات</small></div>
+   <div class="flow"><span>↓</span><span class="pill">مياه نفاذة</span></div>
+  </div>
+  <div class="note">معلومة: معظم التراكم يحدث على سطح الغشاء الملامس لمياه التغذية، وليس بالضرورة أن تمر الملوثات عبر جميع الطبقات.</div>
+  <div class="actions"><button class="secondary" data-back="1">رجوع</button><button class="primary" data-next="3">شاهد الحل المقترح ←</button></div>
+ </section>
+
+ <section class="panel hidden" id="step3">
+  <div class="step-label">المرحلة ٣ من ٤</div>
+  <h2>قارن بين التصميمين</h2>
+  <p class="lead">اضغط على كل تصميم لعرض فكرته. المقارنة توضيحية وليست نتيجة تجربة فعلية.</p>
+  <div class="compare">
+   <article>
+    <h3>الغشاء التقليدي</h3>
+    <div class="diagram">
+     <div class="layer pa">Polyamide</div><div class="layer psf">Polysulfone</div><div class="layer pet">Polyester</div>
+    </div>
+    <p>طبقات الغشاء الأساسية تؤدي وظائف الفصل والدعم والثبات، وقد تتراكم الملوثات على السطح.</p>
+    <div class="pill">تصميم مرجعي</div>
+   </article>
+   <article>
+    <h3>AquaShield المقترح</h3>
+    <div class="diagram">
+     <div class="layer pa">SBMA <small>مرشح لتقليل التصاق الملوثات</small></div>
+     <div class="layer psf">sPSf <small>مرشح لتحسين محبة طبقة الدعم للماء</small></div>
+     <div class="layer pet">Polyester <small>للقوة والثبات</small></div>
+    </div>
+    <p>يوزع وظائف الحماية المقترحة بين الطبقة السطحية وطبقة الدعم، مع الإبقاء على نسيج البوليستر للدعم.</p>
+    <div class="pill">تصميم نظري مقترح</div>
+   </article>
+  </div>
+  <div class="note">SBMA و sPSf مواد مرشحة مبدئيًا في هذا التصور. يلزم اختبار توافقها وثباتها وتأثيرها في تدفق الماء ورفض الأملاح قبل الحكم على الأداء.</div>
+  <div class="actions"><button class="secondary" data-back="2">رجوع</button><button class="primary" data-next="4">اعرض النتيجة ←</button></div>
+ </section>
+
+ <section class="panel hidden" id="step4">
+  <div class="step-label">المرحلة ٤ من ٤</div>
+  <h2>مهمتك اكتملت!</h2>
+  <p class="lead">هذا ما يقترحه AquaShield لمعالجة التحدي:</p>
+  <div class="result">
+   <strong id="resultTitle">اختيارك</strong>
+   <p id="resultText"></p>
+   <strong>الفكرة الأساسية:</strong>
+   توزيع خصائص مقاومة التلوث بين طبقات الغشاء بدل الاعتماد على معالجة السطح وحده.
+  </div>
+  <p class="note">AquaShield تصميم نظري قابل للتطوير. لا توجد في هذه التجربة نتائج قياس أو إثبات لكفاءة فعلية؛ وتحتاج الفكرة إلى دراسات وتجارب مستقبلية.</p>
+  <div class="actions"><button class="secondary" id="restart">ابدأ من جديد ↻</button><button class="primary" onclick="window.print()">طباعة ملخص التجربة</button></div>
+ </section>
+
+ </div>
+ <section id="journeyMode" class="journey-shell hidden">
+  <div class="step-label">رحلة تفاعلية · من البحر إلى المياه المعالجة</div>
+  <h2>رحلة قطرة ماء</h2>
+  <p class="lead">تنقّلي بين مراحل التحلية، واكتشفي أين يعمل غشاء التناضح العكسي وأين يأتي دور تصميم AquaShield المقترح.</p>
+  <div class="journey-progress" id="journeyProgress"><span class="active"></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="step-label" id="journeyCount">المرحلة ١ من ٦</div>
+  <h2 id="journeyHeading">سحب مياه البحر</h2>
+  <div class="journey-visual sea" id="journeyVisual"><div class="journey-waves"></div><div class="journey-pipe"></div><div class="journey-drop"></div></div>
+  <p class="journey-copy" id="journeyCopy">تبدأ الرحلة بسحب مياه البحر من المصدر عبر مآخذ مخصصة، ثم تُنقل المياه إلى محطة التحلية.</p>
+  <div id="journeyExtra"></div>
+  <div class="actions"><button class="secondary" id="journeyBack" type="button" disabled>السابق</button><button class="primary" id="journeyNext" type="button">المرحلة التالية ←</button></div>
+ </section>
+</main>
+<footer>مشروع AquaShield · Multi-Layer Antifouling Membrane<br>تصور تعليمي تفاعلي — وليس محاكاة علمية لنتائج اختبار حقيقي</footer>
+<script>
+const descriptions={
+ organic:{title:"الملوثات العضوية",text:"قد تلتصق بعض المواد العضوية بسطح الغشاء، فتكوّن طبقة متراكمة قد تعيق مرور الماء.",result:"اخترت الملوثات العضوية. يقترح التصميم استخدام طبقة SBMA على السطح للمساعدة في تقليل التصاق بعض الملوثات، مع ضرورة اختبار فعاليتها."},
+ bio:{title:"الملوثات الحيوية",text:"قد تلتصق الكائنات الدقيقة بسطح الغشاء وتكوّن طبقة حيوية، ما قد يزيد مقاومة مرور الماء.",result:"اخترت الملوثات الحيوية. يقترح التصميم طبقة SBMA كمرشح للمساعدة في تقليل الالتصاق الحيوي، لكن ذلك يحتاج إلى تحقق تجريبي."},
+ mineral:{title:"الترسبات المعدنية",text:"قد تترسب بعض الأملاح والمعادن على سطح الغشاء عند توافر ظروف مناسبة، فتتكون طبقة من الترسبات.",result:"اخترت الترسبات المعدنية. يركز التصميم على تعديل خصائص السطح وطبقة الدعم، لكنه لا يضمن منع الترسبات ويحتاج إلى اختبارات متخصصة."}
+};
+let selected=null;
+const panels=[1,2,3,4].map(n=>document.getElementById('step'+n));
+function show(n){panels.forEach((p,i)=>p.classList.toggle('hidden',i!==n-1));document.querySelectorAll('.progress span').forEach((s,i)=>s.classList.toggle('active',i<n));}
+document.querySelectorAll('.choice').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected'));
+ btn.classList.add('selected');selected=btn.dataset.type;document.getElementById('choiceHint').style.display='none';
+}));
+document.getElementById('to2').addEventListener('click',()=>{
+ if(!selected){document.getElementById('choiceHint').style.display='block';return;}
+ const d=descriptions[selected];document.getElementById('problemTitle').textContent=d.title;document.getElementById('problemText').textContent=d.text;show(2);
+});
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>{
+ if(b.dataset.next==='4'){const d=descriptions[selected];document.getElementById('resultTitle').textContent=d.title;document.getElementById('resultText').textContent=d.result;}
+ show(Number(b.dataset.next));
+}));
+document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show(Number(b.dataset.back))));
+document.getElementById('restart').addEventListener('click',()=>{
+ selected=null;document.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected'));document.getElementById('choiceHint').style.display='none';show(1);
+});
+</script>
+
+<script>
+(()=>{
+ const challengeTab=document.getElementById('challengeTab'),journeyTab=document.getElementById('journeyTab');
+ const challengeMode=document.getElementById('challengeMode'),journeyMode=document.getElementById('journeyMode');
+ challengeTab.addEventListener('click',()=>{challengeMode.classList.remove('hidden');journeyMode.classList.add('hidden');challengeTab.classList.add('active');journeyTab.classList.remove('active')});
+ journeyTab.addEventListener('click',()=>{challengeMode.classList.add('hidden');journeyMode.classList.remove('hidden');journeyTab.classList.add('active');challengeTab.classList.remove('active')});
+ const data=[
+  {h:'سحب مياه البحر',en:'Seawater intake',kind:'sea',copy:'تبدأ الرحلة بسحب مياه البحر من المصدر عبر مآخذ مخصصة، ثم تُنقل المياه إلى محطة التحلية.',extra:'تحتوي مياه البحر طبيعيًا على أملاح ومواد عالقة وكائنات دقيقة.'},
+  {h:'المعالجة الأولية',en:'Pre-treatment',kind:'filter',copy:'تمر المياه بمراحل معالجة أولية، مثل الغربلة والترشيح، لإزالة كثير من الشوائب والجسيمات قبل وصولها إلى الأغشية.',extra:'المعالجة الأولية تخفف الحمل على أغشية التناضح العكسي، لكنها لا تزيل كل المواد الذائبة.'},
+  {h:'الضغط ودخول وحدة RO',en:'High-pressure pumping',kind:'pump',copy:'تُضخ المياه بضغط مناسب إلى وحدات التناضح العكسي. يساعد الضغط على دفع الماء عبر الغشاء شبه المنفذ.',extra:'التناضح العكسي يفصل جزءًا كبيرًا من الأملاح الذائبة عن الماء باستخدام غشاء شبه منفذ.'},
+  {h:'داخل الغشاء — AquaShield',en:'Inside the membrane',kind:'membrane',copy:'هنا قلب المشروع! يقترح AquaShield توزيع خصائص الحد من التلوث على مستوى التصميم، مع الحفاظ على أدوار طبقات الغشاء الأساسية.',extra:'layers'},
+  {h:'فصل الماء والأملاح',en:'Separation',kind:'separate',copy:'يسمح الغشاء بمرور الماء، بينما يرفض معظم الأملاح والعديد من المواد الأخرى. ينتج عن العملية ماء نافذ ومحلول مركز بالأملاح.',extra:'ليست كل الملوثات تسلك المسار نفسه؛ وقد تتراكم أنواع من المواد على سطح التغذية وتسبب تلوث الغشاء.'},
+  {h:'المعالجة النهائية',en:'Post-treatment',kind:'finish',copy:'بعد التناضح العكسي، قد تُجرى معالجة نهائية لضبط خصائص المياه وجودتها قبل تخزينها وتوزيعها للاستخدام.',extra:'وصلت قطرة الماء! يسعى AquaShield إلى المساهمة في تقليل تراكم الملوثات على الأغشية، مع الحاجة إلى دراسات وتجارب مستقبلية للتحقق من أدائه.'}
+ ];
+ let i=0;
+ const el=id=>document.getElementById(id);
+ function draw(kind){const v=el('journeyVisual');v.className='journey-visual '+(kind==='sea'?'sea':'');let html='';
+  if(kind==='sea')html='<div class="journey-waves"></div><div class="journey-pipe"></div><div class="journey-drop"></div>';
+  if(kind==='filter')html='<div class="journey-tanks"><div class="journey-tank"></div><div class="journey-filters"><i></i><i></i><i></i></div><div class="journey-tank"></div></div>';
+  if(kind==='pump')html='<div style="display:flex;align-items:center;gap:20px"><div class="journey-pump">⚙</div><div style="font-size:30px;color:#168a98">➜</div><div style="font-size:30px">💧</div></div>';
+  if(kind==='membrane')html='<div class="journey-membrane-wrap"><div class="journey-membrane" id="journey3d"><div class="jm-layer jm-bottom"></div><div class="jm-layer jm-mid"></div><div class="jm-layer jm-top"></div></div></div>';
+  if(kind==='separate')html='<div style="display:flex;align-items:center;gap:22px"><div style="text-align:center"><div class="journey-pump">💧</div><b>ماء نافذ</b></div><div style="font-size:28px;color:#168a98">➜</div><div style="text-align:center"><div class="journey-pump" style="background:#e7d5b0">≋</div><b>محلول مركز</b></div></div>';
+  if(kind==='finish')html='<div style="display:flex;align-items:center;gap:18px"><div style="width:70px;height:90px;border:5px solid #7aa6a5;border-top:0;border-radius:0 0 16px 16px;background:linear-gradient(to top,#52c8d0 70%,transparent 71%)"></div><div><div style="font-size:27px;color:#fff;text-shadow:0 0 8px #fff">✦ ✧ ✦</div><h2 style="color:#087e91;margin:0">مياه مُعالجة</h2><p style="margin:5px 0">نهاية الرحلة</p></div></div>';
+  v.innerHTML=html;
+ }
+ function render(){const s=data[i];el('journeyCount').textContent=`المرحلة ${['١','٢','٣','٤','٥','٦'][i]} من ٦`;el('journeyHeading').textContent=s.h;el('journeyCopy').textContent=s.copy;draw(s.kind);
+  el('journeyBack').disabled=i===0;el('journeyNext').textContent=i===data.length-1?'إعادة الرحلة ↻':'المرحلة التالية ←';
+  [...el('journeyProgress').children].forEach((x,n)=>x.classList.toggle('active',n<=i));
+  if(s.extra==='layers'){
+   el('journeyExtra').innerHTML='<div class="journey-layer-choices"><button class="active" data-jlayer="0">SBMA</button><button data-jlayer="1">sPSf</button><button data-jlayer="2">Polyester</button></div><div class="journey-info" id="journeyLayerInfo">مرشح مقترح لتعديل سطح الطبقة الانتقائية والمساعدة في تقليل التصاق بعض الملوثات. يحتاج إلى اختبار التوافق والأداء.</div><p class="note">اضغطي على المجسم ثلاثي الأبعاد لتغيير زاوية عرضه، أو اختاري اسم طبقة لمعرفة وظيفتها.</p>';
+   const info=['مرشح مقترح لتعديل سطح الطبقة الانتقائية والمساعدة في تقليل التصاق بعض الملوثات. يحتاج إلى اختبار التوافق والأداء.','تعديل مقترح لطبقة الدعم بهدف تحسين محبة الماء. يجب التحقق من أثره على انتقال الماء وخواص الغشاء.','طبقة القماش الداعمة التي تمنح الغشاء القوة والثبات الميكانيكي؛ لا تُعرض هنا على أنها طبقة مضادة للتلوث.'];
+   document.querySelectorAll('[data-jlayer]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-jlayer]').forEach(x=>x.classList.remove('active'));b.classList.add('active');el('journeyLayerInfo').textContent=info[+b.dataset.jlayer]}));
+   const model=el('journey3d');if(model)model.addEventListener('click',()=>{model.style.transform=model.style.transform.includes('338deg')?'rotateX(55deg) rotateZ(-22deg)':'rotateX(55deg) rotateZ(338deg)'});
+  }else if(s.extra){el('journeyExtra').innerHTML='<div class="journey-info">'+s.extra+'</div>';}else{el('journeyExtra').innerHTML='';}
+ }
+ el('journeyNext').addEventListener('click',()=>{i=i===data.length-1?0:i+1;render()});el('journeyBack').addEventListener('click',()=>{i=Math.max(0,i-1);render()});render();
+})();
+</script>
+
+</body></html>
